@@ -66,7 +66,7 @@ Website and users:
 
 Administration:
 - [Backend](https://github.com/drago-ex/project-backend): the administration module.
-- [Backend UI](https://github.com/drago-ex/project-backend-ui): the administration layout and menu.
+- [Drago UI](https://github.com/drago-ex/drago-ui): the administration layout, menu, dashboard and widgets.
 - [Settings](https://github.com/drago-ex/project-settings): website name, description and other settings.
 - [Permissions](https://github.com/drago-ex/project-permission): users, roles and their permissions.
 

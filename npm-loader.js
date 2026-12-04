@@ -39,7 +39,7 @@ const packagesToInstall = readdirSync(vendorDir).filter(name => {
 	if (existsSync(pkgJsonPath)) {
 		try {
 			const pkgJson = JSON.parse(readFileSync(pkgJsonPath, 'utf-8'));
-			// a library with scripts or styles, or a package that only brings npm dependencies (e.g. project-backend-ui)
+			// a library with scripts or styles, or a package that only brings npm dependencies (e.g. drago-ui)
 			const hasDependencies = Object.keys(pkgJson.dependencies ?? {}).length > 0;
 			return !!pkgJson.name && (hasDependencies || frontendEntryFields.some(field => hasFrontendEntry(pkgJson[field])));
 		} catch (e) {

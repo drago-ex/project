@@ -32,7 +32,7 @@
   autofilled value kept its message until the blur, and that blur on the press of the submit button moved the button
   from under the mouse (the click missed it).
 - `npm-loader.js` (npm `postinstall`) installs the packages of `vendor/drago-ex/*` that have a `package.json` with
-  `name` and a script or style entry, or with `dependencies`. That is how project-backend-ui, project-front-ui,
+  `name` and a script or style entry, or with `dependencies`. That is how drago-ui, project-front-ui,
   project-auth and project-account bring their npm dependencies; no package replaces the project's `package.json`.
 - `bin/project-assets` (composer `post-install-cmd`/`post-update-cmd`) writes `.drago-project/assets.md` from the
   `## Assets` sections (up to the next `## `) of `readme.md` of every installed drago-ex package, sorted by name,
