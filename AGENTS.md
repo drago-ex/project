@@ -6,11 +6,14 @@
 
 ## Layout
 - `app/`: `Bootstrap.php`, `app.neon`, `Presentation/Error` (error presenters). Feature packages add their files here.
-- `assets/`: `core/base.js` + `base.scss` and the basic Naja extensions in `naja/`. `base.scss` builds Bootstrap in the
+- `assets/`: `core/base.js` + `base.scss`, the entry point `error.js` + `error.scss`. No Naja extensions: all of them
+  (also `ErrorToastHandler`, the error of a failed request) are in drago-ui (`drago-ui/widget`), not copies here;
+  `assets/naja/` is where packages copy their own scripts. `base.scss` builds Bootstrap in the
   theme of compostrap (`compostrap/src/scss/theme`) and the module `dialogs` (the toasts of the flash messages,
   modals), so every entry point (admin, website, sign-in, account, error) has them; the errors of a form are an
-  alert of the `@form` widget of drago-ex/form, not a style here. `naja/spinner.js` calls
-  `Spinner` of compostrap on the Naja events `start` and `complete`, `spinner.scss` imports its module.
+  alert of the `@form` widget of drago-ex/form, not a style here. The spinner, the disabled links and the toasts
+  are the Naja extensions of drago-ui (`drago-ui/widget`), not copies here; an entry point that uses the spinner
+  imports `compostrap/src/scss/spinner` itself.
 - `bin/project-setup`, `bin/project-assets`: setup scripts (below).
 - `npm-loader.js`, `package.json`, `vite.config.js`: frontend build.
 - `local/`: configuration of the environment outside git (`db.neon` from project-docker-db).
@@ -27,7 +30,9 @@
   (maintenance) depend on nothing (no Latte, no built assets: the error may come after a part of a page was sent)
   and carry their styles inline in the look of the empty state, light or dark by `prefers-color-scheme`. In debug
   mode Tracy shows the error instead.
-- `assets/core/base.js` sets `window.naja`, initializes Naja and Nette forms and registers ErrorsHandler. It also
+- `assets/core/base.js` sets `window.naja`, initializes Naja and Nette forms and exports `registerNajaExtensions()`;
+  it registers no extension, each entry point registers its own (an extension in `base.js` would run in every
+  entry). It also
   hides the LiveForm message of a field on every `input` event: LiveForm does it only on a keydown, so a pasted or
   autofilled value kept its message until the blur, and that blur on the press of the submit button moved the button
   from under the mouse (the click missed it).

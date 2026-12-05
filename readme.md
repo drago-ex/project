@@ -33,19 +33,16 @@ All commands (Docker, Vite) are in `package.json`.
 - `app/Core` contains shared infrastructure and application services.
 - `app/Presentation` contains presenters, templates and feature modules.
 - `app/Presentation/Accessory` contains reusable presentation helpers and Latte widgets.
-- `assets/` contains the entry points of Vite and the basic Naja extensions.
+- `assets/` contains the entry points of Vite and the base of the scripts and styles (`core/`).
 - `local/` holds the configuration of this environment that stays out of git, e.g. the database connection
   in `local/db.neon`.
 
 ## Naja Extensions
 
-- **ErrorsHandler** shows an alert with the HTTP error of a failed request in the element `snippet--message`.
-- **HyperlinkDisable** disables links with `data-link-disable` while a request runs.
-- **Spinner** shows a line at the top of the window while requests run: `Spinner` of
-  [compostrap](https://github.com/compostrap/compostrap) (needs `naja/spinner.scss`).
-
-`assets/core/base.js` registers ErrorsHandler; register the others where you use them, e.g.
-`registerNajaExtensions(HyperlinkDisable, Spinner)` in an entry point.
+`assets/core/base.js` initializes Naja and exports `registerNajaExtensions()`; each entry point registers the
+extensions it uses. The extensions (the spinner, the disabled links, the toasts and the error toast of a failed
+request) are those of [Drago UI](https://github.com/drago-ex/drago-ui) (`drago-ui/widget`), e.g.
+`registerNajaExtensions(ErrorToastHandler, SpinnerHandler)`.
 
 ## Feature Packages
 

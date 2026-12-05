@@ -1,6 +1,5 @@
 import naja from 'naja';
 import { LiveForm, Nette } from 'live-form-validation';
-import ErrorsHandler from '../naja/errors-handler.js';
 
 /* Globals */
 window.LiveForm = LiveForm;
@@ -44,13 +43,9 @@ document.addEventListener('input', (event) => {
 	}
 });
 
-/* Register Naja extensions */
+/* Register Naja extensions; each entry point registers its own */
 export function registerNajaExtensions(...extensions) {
 	extensions.forEach(Extension => {
 		naja.registerExtension(new Extension());
 	});
 }
-
-registerNajaExtensions(
-	ErrorsHandler
-);
