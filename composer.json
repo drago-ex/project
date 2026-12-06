@@ -10,6 +10,7 @@
 		"latte/latte": "^3.1",
 		"tracy/tracy": "^2.11",
 		"drago-ex/bootstrap": "^2.0",
+		"drago-ex/translator": "^5.0",
 		"drago-ex/project-docker": "^1.0",
 		"drago-ex/project-front": "^3.0"
 	},
