@@ -6,11 +6,12 @@ window.LiveForm = LiveForm;
 window.Nette = Nette;
 window.naja = naja;
 
-/* Initialize Nette & Naja */
-Nette.initOnLoad();
-naja.initialize();
-
-/* Configure LiveForm */
+/*
+ * Configure LiveForm before the forms are initialized: a module script runs after the document is parsed, so
+ * initOnLoad() sets up the forms at once and LiveForm creates the elements of the messages then; set up with the
+ * defaults, a message of a field not directly in its form-error (a file input inside a dropzone) went next to the
+ * field instead of to the end of the form-error.
+ */
 LiveForm.setOptions({
 	showMessageClassOnParent: false,
 	messageParentClass: 'form-error',
@@ -27,6 +28,10 @@ LiveForm.setOptions({
 	showValid: false,
 	wait: false
 });
+
+/* Initialize Nette & Naja */
+Nette.initOnLoad();
+naja.initialize();
 
 /*
  * LiveForm hides the message of a field only on a keydown. A value pasted, chosen from the autofill of the browser

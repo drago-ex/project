@@ -32,7 +32,9 @@
   mode Tracy shows the error instead.
 - `assets/core/base.js` sets `window.naja`, initializes Naja and Nette forms and exports `registerNajaExtensions()`;
   it registers no extension, each entry point registers its own (an extension in `base.js` would run in every
-  entry). It also
+  entry). It sets the options of LiveForm before `Nette.initOnLoad()`: the module runs after the document is parsed,
+  so the forms are set up at once and LiveForm creates the message elements then; with its defaults a message of a
+  field not directly in its `form-error` (a file input inside a dropzone) went next to the field. It also
   hides the LiveForm message of a field on every `input` event: LiveForm does it only on a keydown, so a pasted or
   autofilled value kept its message until the blur, and that blur on the press of the submit button moved the button
   from under the mouse (the click missed it).
