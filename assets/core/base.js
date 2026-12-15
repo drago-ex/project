@@ -29,6 +29,21 @@ LiveForm.setOptions({
 	wait: false
 });
 
+/*
+ * LiveForm creates the element of a message also for a hidden field (`_do`, the id of an edited record), whose message
+ * is never shown; in a grid of a form (`row g-3`) every such element took a gutter and widened the space under the
+ * form. The element of a hidden field is hidden too.
+ */
+const getMessageElement = LiveForm.getMessageElement;
+LiveForm.getMessageElement = function (el) {
+	const messageEl = getMessageElement.call(this, el);
+	if (el.type === 'hidden') {
+		messageEl.hidden = true;
+	}
+
+	return messageEl;
+};
+
 /* Initialize Nette & Naja */
 Nette.initOnLoad();
 naja.initialize();

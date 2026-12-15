@@ -37,7 +37,8 @@
   field not directly in its `form-error` (a file input inside a dropzone) went next to the field. It also
   hides the LiveForm message of a field on every `input` event: LiveForm does it only on a keydown, so a pasted or
   autofilled value kept its message until the blur, and that blur on the press of the submit button moved the button
-  from under the mouse (the click missed it).
+  from under the mouse (the click missed it). It hides the message element LiveForm creates for a hidden field
+  (`_do`, an id): it is never shown, but in the grid of a form (`row g-3`) each took a gutter under the form.
 - `npm-loader.js` (npm `postinstall`) installs the packages of `vendor/drago-ex/*` that have a `package.json` with
   `name` and a script or style entry, or with `dependencies`. That is how drago-ui, project-front-ui,
   project-auth and project-account bring their npm dependencies; no package replaces the project's `package.json`.
